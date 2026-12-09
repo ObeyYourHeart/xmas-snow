@@ -316,7 +316,7 @@ html, body { overscroll-behavior: none; }
 @media (max-height: 400px) { .touch #start h1 { font-size: 22px; margin-bottom: 6px; } .touch #start .note { margin: 6px 0; font-size: 12px; } }
 /* held upright */
 .touch #rotate { position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center;
-  background: #eef3f9; color: var(--ink); pointer-events: auto; }
+  background: rgba(232, 240, 248, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink); pointer-events: auto; }
 .touch #rotate b { font-size: 22px; }
 .touch #rotate span { font-size: 14px; color: var(--ink2); }
 .touch #rotate div { display: flex; gap: 10px; margin-top: 8px; }
@@ -724,11 +724,29 @@ body.tuning #shardBadge, body.tuning #warm, body.tuning #skihud, body.tuning #em
 @media (max-aspect-ratio: 5/4) {
   #start .tl-logo { top: 12%; transform: none; max-width: 86vw; }
   #start.leaving .tl-logo { transform: translateX(-18px); }
-  #start .tl-wash { background: linear-gradient(180deg, rgba(245, 249, 253, .92) 0%, rgba(245, 249, 253, .6) 26%, rgba(245, 249, 253, 0) 44%), linear-gradient(0deg, rgba(245, 249, 253, .9) 0%, rgba(245, 249, 253, 0) 30%); }
+  #start .tl-wash { background: linear-gradient(180deg, rgba(245, 249, 253, .95) 0%, rgba(245, 249, 253, .9) 22%, rgba(245, 249, 253, .55) 30%, rgba(245, 249, 253, 0) 38%), linear-gradient(0deg, rgba(245, 249, 253, .9) 0%, rgba(245, 249, 253, 0) 30%); }
   #start #avatarPick { flex-direction: row; width: auto; align-items: center; left: 50%; right: auto; transform: translateX(-50%); bottom: clamp(96px, 16vh, 150px); }
   #start.ready #avatarPick { transform: translateX(-50%); }
   #start #avatarPick button:hover { transform: none; }
 }
+/* a phone held upright */
+@media (orientation: portrait) {
+  #start .tl-sun { right: auto; left: 50%; margin-left: -46vmin; top: 54%; }
+  .touch #start .tl-logo .sub { display: block; }
+  #start .tl-logo .sub { color: #2a3744; font-weight: 500; }
+  #start .tl-top { left: 0; right: 0; justify-content: center; }
+  #start .tl-top button { padding: 8px 13px; }
+  /* the ask to turn it: a small card over the picture, in the place of the way in (not a blank board) */
+  .touch:not(.playing) #rotate { inset: auto 0 0 0; padding: 0 18px calc(26px + env(safe-area-inset-bottom, 0px)); gap: 6px; background: linear-gradient(0deg, rgba(245, 249, 253, .96) 0%, rgba(245, 249, 253, .9) 62%, rgba(245, 249, 253, 0) 100%); backdrop-filter: none; -webkit-backdrop-filter: none; padding-top: 64px; }
+  .touch:not(.playing) #rotate b { font-size: 19px; font-weight: 800; letter-spacing: .12em; color: #17222e; }
+  .touch:not(.playing) #rotate b::before { content: ""; display: block; width: 34px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: linear-gradient(90deg, #f4b56a, var(--sun)); }
+  .touch:not(.playing) #rotate span { font-size: 13px; color: #3d4b5a; }
+  .touch:not(.playing) #rotate div { width: 100%; max-width: 340px; margin-top: 12px; }
+  .touch:not(.playing) #rotate button { flex: 1; padding: 12px 10px; border-radius: 999px; font-weight: 700; border-color: rgba(30, 50, 70, .14); }
+  .touch:not(.playing):not(.upright) #start .tl-enter, .touch:not(.playing):not(.upright) #start #avatarPick, .touch:not(.playing):not(.upright) #start .tl-bottom { visibility: hidden; }
+}
+.touch #rotate button { border-radius: 999px; font-weight: 700; }
+.touch #rotate button.primary { background: linear-gradient(90deg, #c8351f, #e8833a); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { #start .tl-sun, #start .tl-en i, #start .tl-enter span { animation: none; } }
 
 #start .tl-enter:hover { background: #fff; }
