@@ -64,7 +64,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin: 0 2px; b
 #track .x { width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--ink2); font-size: 12px; }
 #track .x:hover { background: rgba(30, 50, 70, .08); }
 .scoping #track { opacity: 0 !important; pointer-events: none; }
-#map .card { width: min(920px, 94vw, calc((100vh - 185px) * 1.045)); padding: 14px 18px 12px; }
+#map .card { width: min(1160px, 94vw, calc((100vh - 185px) * 1.272)); padding: 14px 18px 12px; }
 #map .card h2 { margin-bottom: 8px; }
 #map canvas { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; }
 #map .note { margin-top: 8px; font-size: 12.5px; }
@@ -255,6 +255,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin: 0 2px; b
 /* skiing */
 #skihud { position: absolute; right: 16px; bottom: 16px; padding: 7px 14px; font-size: 14px; opacity: 0; transition: opacity .3s; font-variant-numeric: tabular-nums; }
 #skihud.show { opacity: 1; }
+#skihud:has(.vh) { bottom: 66px; }      /* the valley's race and parcel timers: above the key bar */
 #skihud b { font-size: 17px; }
 #fade { position: absolute; inset: 0; background: #f2f6fb; opacity: 0; transition: opacity .45s; pointer-events: none; }
 #fade.show { opacity: 1; }
